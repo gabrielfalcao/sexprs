@@ -19,7 +19,7 @@ macro_rules! assert_parsed_display {
                     ]
                     .join("\n")
                 );
-                std::process::exit(101);
+                std::process::exit(1);
             },
         };
         let code = value.to_string();

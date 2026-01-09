@@ -22,12 +22,12 @@ impl Eq for ErrorType {}
 impl ErrorType {
     pub fn variant(&self) -> String {
         match self {
-            Self::BuilderError(_) => "BuilderError",
-            Self::CompileError(_) => "CompileError",
-            Self::FormatterError(_) => "FormatterError",
-            Self::TokenStreamError(_) => "TokenStreamError",
-            Self::TokenTreeError(_) => "TokenTreeError",
-            Self::SynError(_) => "SynError",
+            Error::BuilderError(_) => "BuilderError",
+            Error::CompileError(_) => "CompileError",
+            Error::FormatterError(_) => "FormatterError",
+            Error::TokenStreamError(_) => "TokenStreamError",
+            Error::TokenTreeError(_) => "TokenTreeError",
+            Error::SynError(_) => "SynError",
         }
         .to_string()
     }
@@ -42,12 +42,12 @@ impl std::fmt::Display for ErrorType {
             f,
             "{}",
             match self {
-                Self::CompileError(ts) => format!("{}", ts),
-                Self::BuilderError(ts) => self.surround(ts),
-                Self::FormatterError(e) => e.to_string(),
-                Self::TokenStreamError(ts) => self.surround(ts),
-                Self::TokenTreeError(tt) => self.surround(tt),
-                Self::SynError(e) => e.to_string(),
+                Error::CompileError(ts) => format!("{}", ts),
+                Error::BuilderError(ts) => self.surround(ts),
+                Error::FormatterError(e) => e.to_string(),
+                Error::TokenStreamError(ts) => self.surround(ts),
+                Error::TokenTreeError(tt) => self.surround(tt),
+                Error::SynError(e) => e.to_string(),
             }
         )
     }
@@ -58,12 +58,12 @@ impl std::fmt::Debug for ErrorType {
             f,
             "{}",
             match self {
-                Self::BuilderError(ts) => format_code_naive(format!("{:#?}", ts)),
-                Self::CompileError(ts) => format_code_naive(format!("{:#?}", ts)),
-                Self::TokenStreamError(ts) => format_code_naive(format!("{:#?}", ts)),
-                Self::TokenTreeError(tt) => format_code_naive(format!("{:#?}", tt)),
-                Self::SynError(e) => format!("{:#?}", e),
-                Self::FormatterError(e) => format!("{:#?}", e),
+                Error::BuilderError(ts) => format_code_naive(format!("{:#?}", ts)),
+                Error::CompileError(ts) => format_code_naive(format!("{:#?}", ts)),
+                Error::TokenStreamError(ts) => format_code_naive(format!("{:#?}", ts)),
+                Error::TokenTreeError(tt) => format_code_naive(format!("{:#?}", tt)),
+                Error::SynError(e) => format!("{:#?}", e),
+                Error::FormatterError(e) => format!("{:#?}", e),
             }
         )
     }

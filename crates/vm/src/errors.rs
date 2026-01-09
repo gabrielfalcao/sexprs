@@ -13,10 +13,10 @@ impl std::fmt::Display for ErrorType {
             f,
             "{}",
             match self {
-                Self::IOError => "IOError",
-                Self::FormatError => "FormatError",
-                Self::ParserError => "ParserError",
-                Self::RuntimeError => "RuntimeError",
+                Error::IOError => "IOError",
+                Error::FormatError => "FormatError",
+                Error::ParserError => "ParserError",
+                Error::RuntimeError => "RuntimeError",
             }
         )
     }

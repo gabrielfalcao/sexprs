@@ -15,12 +15,12 @@ impl std::fmt::Display for ErrorType {
             f,
             "{}",
             match self {
-                Self::IOError => "IOError",
-                Self::SyntectError => "SyntectError",
-                Self::FormatError => "FormatError",
-                Self::RuntimeError => "RuntimeError",
-                Self::FormatterError => "FormatterError",
-                Self::ReplError => "ReplError",
+                Error::IOError => "IOError",
+                Error::SyntectError => "SyntectError",
+                Error::FormatError => "FormatError",
+                Error::RuntimeError => "RuntimeError",
+                Error::FormatterError => "FormatterError",
+                Error::ReplError => "ReplError",
             }
         )
     }

@@ -3,3 +3,5 @@
 Cargo.lock
 __test_files__
 .sexprs.history
+
+.logs/

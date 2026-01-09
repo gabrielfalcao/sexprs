@@ -10,7 +10,7 @@ impl std::fmt::Display for ErrorType {
             f,
             "{}",
             match self {
-                Self::RuntimeError => "RuntimeError",
+                Error::RuntimeError => "RuntimeError",
             }
         )
     }

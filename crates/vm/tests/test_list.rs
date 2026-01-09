@@ -57,3 +57,16 @@ fn test_append() -> Result<()> {
     );
     Ok(())
 }
+
+#[test]
+fn test_crate_ring() -> Result<()> {
+    let mut vm = VirtualMachine::new();
+    vm.eval_string("(setq ring '(a b c))")?;
+    let list = vm.eval_string("(cdr ring)")?;
+    assert_equal!(list.to_string(), "(b c)");
+    let list = vm.eval_string("(cdr (cdr ring))")?;
+    assert_equal!(list.to_string(), "(c)");
+    vm.eval_string("(setcdr (cdr (cdr ring)) ring)")?;
+    assert_equal!(list.to_string(), "(c)");
+    Ok(())
+}

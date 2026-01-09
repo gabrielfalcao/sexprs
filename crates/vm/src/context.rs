@@ -4,7 +4,7 @@ use sexprs_data_structures::{
     append, car, cdr, AsSymbol, Cell, Quotable, Symbol, Value,
 };
 use sexprs_parser::parse_source;
-use sexprs_util::{admonition, try_result};
+use sexprs_util::{admonition, dbg, try_result};
 use unique_pointer::UniquePointer;
 
 use crate::{Function, Result, Sym, SymbolTable, VirtualMachine};
@@ -130,15 +130,22 @@ impl<'c> Context<'c> {
     }
 
     pub fn eval_list(&mut self, list: Value<'c>) -> Result<Value<'c>> {
+        if list.is_quoted() || list.is_nil() {
+            return Ok(list);
+        }
         let mut cell = Cell::nil();
         for value in list.into_iter() {
-            cell.push_value(match value {
+            let evaled = match value {
                 Value::Symbol(ref sym) => try_result!(self
                     .symbols
                     .get(UniquePointer::read_only(self), &sym))
                 .as_value(),
-                _ => value,
-            });
+                _ => value.clone(),
+            };
+            if value.is_list() && value != evaled{
+                dbg!(&value, &evaled);
+            }
+            cell.push_value(evaled);
         }
         Ok(append(cell))
     }

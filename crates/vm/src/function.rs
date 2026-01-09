@@ -4,7 +4,7 @@ use std::iter::Zip;
 use sexprs_data_structures::{
     AsSymbol, Symbol, Value, ValueIterator,
 };
-use sexprs_util::{try_result, with_caller, admonition, warn};
+use sexprs_util::{try_result, with_caller, admonition, warn, dbg};
 use unique_pointer::UniquePointer;
 
 use crate::{runtime_error, BuiltinFunction, Context, Result, Sym};

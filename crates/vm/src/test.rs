@@ -16,7 +16,7 @@ macro_rules! assert_eval {
                     ]
                     .join("\n")
                 );
-                std::process::exit(101);
+                std::process::exit(1);
             },
         };
         k9::assert_equal!(value, $value);
@@ -41,7 +41,7 @@ macro_rules! assert_eval_display {
                     ]
                     .join("\n")
                 );
-                std::process::exit(101);
+                std::process::exit(1);
             },
         };
         let code = value.to_string();
